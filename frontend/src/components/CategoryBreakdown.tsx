@@ -1,6 +1,7 @@
 import React from "react";
 import { CATEGORY_EMOJIS } from "../constants/categoryEmojis";
 import { COLORS } from "../constants/colors";
+import { Modal } from "../vibes";
 
 interface CategoryData {
   category: string;
@@ -180,7 +181,11 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
         </button>
       </div>
 
-      {!isCollapsed && (
+      <Modal
+        isOpen={!isCollapsed}
+        onClose={() => setIsCollapsed(true)}
+        title="Category Breakdown"
+      >
         <div style={listStyle}>
           {categories.map((category) => (
             <div
@@ -214,7 +219,7 @@ const CategoryBreakdown: React.FC<CategoryBreakdownProps> = ({
             </div>
           ))}
         </div>
-      )}
+      </Modal>
     </div>
   );
 };
