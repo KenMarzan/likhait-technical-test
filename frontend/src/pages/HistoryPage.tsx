@@ -166,6 +166,7 @@ const HistoryPage: React.FC = () => {
           <>
             <CategoryBreakdown
               categories={categories}
+              expenses={expenses}
               total={total}
               totalCount={totalCount}
             />
