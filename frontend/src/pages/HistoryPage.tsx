@@ -14,16 +14,22 @@ const HistoryPage: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  // Get year and month from URL params, default to current date if not provided
+  // Get year and month from URL params, default to current date if not provided or invalid
   const getInitialYearMonth = () => {
     const params = new URLSearchParams(window.location.search);
     const currentDate = new Date();
     const yearParam = params.get("year");
     const monthParam = params.get("month");
 
+    const year = parseInt(yearParam ?? "", 10);
+    const month = parseInt(monthParam ?? "", 10);
+
+    const isValidYear = Number.isInteger(year) && year >= 1900 && year <= 2100;
+    const isValidMonth = Number.isInteger(month) && month >= 1 && month <= 12;
+
     return {
-      year: yearParam ? parseInt(yearParam) : currentDate.getFullYear(),
-      month: monthParam ? parseInt(monthParam) : currentDate.getMonth() + 1,
+      year: isValidYear ? year : currentDate.getFullYear(),
+      month: isValidMonth ? month : currentDate.getMonth() + 1,
     };
   };
 
