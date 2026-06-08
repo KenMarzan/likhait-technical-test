@@ -29,6 +29,17 @@ export function formatDate(date: Date): string {
 }
 
 /**
+ * Format date for human-readable display (e.g. "Feb 18, 2026")
+ */
+export function formatDisplayDate(date: Date): string {
+  return date.toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+}
+
+/**
  * Get days in month
  */
 export function getDaysInMonth(year: number, month: number): number {
