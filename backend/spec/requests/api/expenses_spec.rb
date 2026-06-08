@@ -16,12 +16,33 @@ RSpec.describe "Api::Expenses", type: :request do
       expect(json.length).to eq(2)
     end
 
-    it "returns expenses in descending order by created_at" do
+    it "orders expenses by their expense date descending, regardless of creation order" do
+      # Created first (older created_at) but its expense date is the most recent
+      newer_by_date = Expense.create!(description: "Recent expense entered first", amount: 10.00, category: food_category, date: Date.new(2026, 5, 1))
+      # Created after (more recent created_at) but its expense date is older
+      older_by_date = Expense.create!(description: "Old expense entered later", amount: 10.00, category: food_category, date: Date.new(2024, 1, 1))
+
       get "/api/expenses"
 
       json = JSON.parse(response.body)
-      expect(json.first["id"]).to eq(expense2.id)
-      expect(json.last["id"]).to eq(expense1.id)
+      ids_in_order = json.map { |expense| expense["id"] }
+
+      expect(ids_in_order.index(newer_by_date.id)).to be < ids_in_order.index(older_by_date.id)
+    end
+  end
+
+  describe "GET /api/expenses?year=&month=" do
+    it "filters expenses by their expense date, not their creation timestamp" do
+      matching = Expense.create!(description: "March 2024 expense", amount: 15.00, category: food_category, date: Date.new(2024, 3, 15))
+      non_matching = Expense.create!(description: "Today's expense", amount: 15.00, category: food_category, date: Date.today)
+
+      get "/api/expenses", params: { year: 2024, month: 3 }
+
+      json = JSON.parse(response.body)
+      ids = json.map { |expense| expense["id"] }
+
+      expect(ids).to include(matching.id)
+      expect(ids).not_to include(non_matching.id)
     end
   end
 
