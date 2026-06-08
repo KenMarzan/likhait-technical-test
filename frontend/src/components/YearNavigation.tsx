@@ -10,6 +10,8 @@ export function YearNavigation({
   currentYear,
   onYearChange,
 }: YearNavigationProps) {
+  const isNextDisabled = currentYear >= new Date().getFullYear();
+
   const containerStyle: React.CSSProperties = {
     display: "flex",
     alignItems: "center",
@@ -57,13 +59,22 @@ export function YearNavigation({
       </button>
       <div style={yearStyle}>{currentYear}</div>
       <button
-        style={buttonStyle}
-        onClick={() => onYearChange(currentYear + 1)}
+        style={{
+          ...buttonStyle,
+          ...(isNextDisabled
+            ? { cursor: "not-allowed", opacity: 0.4 }
+            : {}),
+        }}
+        onClick={() => !isNextDisabled && onYearChange(currentYear + 1)}
+        disabled={isNextDisabled}
+        title={isNextDisabled ? "Cannot navigate to a future year" : undefined}
         onMouseEnter={(e) => {
+          if (isNextDisabled) return;
           e.currentTarget.style.background = COLORS.secondary.s02;
           e.currentTarget.style.borderColor = COLORS.secondary.s05;
         }}
         onMouseLeave={(e) => {
+          if (isNextDisabled) return;
           e.currentTarget.style.background = "white";
           e.currentTarget.style.borderColor = COLORS.secondary.s04;
         }}
