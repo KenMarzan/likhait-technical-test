@@ -104,6 +104,7 @@ export function CalendarExpenseTable({
 
   const actionButtonsStyle: React.CSSProperties = {
     display: "flex",
+    justifyContent: "center",
     gap: "0.5rem",
   };
 
