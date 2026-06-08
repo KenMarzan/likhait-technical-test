@@ -6,6 +6,9 @@ import { useState } from "react";
 import { ExpenseFormData } from "../types";
 import { formatDate } from "../utils/expenseUtils";
 
+const MAX_AMOUNT = 1_000_000;
+const MIN_DESCRIPTION_LENGTH = 3;
+
 interface UseExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
   onSubmit: (data: ExpenseFormData) => Promise<void>;
@@ -32,13 +35,19 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
   const validateForm = (): boolean => {
     const newErrors: Partial<ExpenseFormData> = {};
+    const amount = Number(formData.amount);
 
-    if (!formData.amount || Number(formData.amount) <= 0) {
+    if (!formData.amount || Number.isNaN(amount) || amount <= 0) {
       newErrors.amount = "Amount must be greater than 0";
+    } else if (amount > MAX_AMOUNT) {
+      newErrors.amount = `Amount must be ${MAX_AMOUNT.toLocaleString()} or less`;
     }
 
-    if (!formData.description.trim()) {
+    const description = formData.description.trim();
+    if (!description) {
       newErrors.description = "Description is required";
+    } else if (description.length < MIN_DESCRIPTION_LENGTH) {
+      newErrors.description = `Description must be at least ${MIN_DESCRIPTION_LENGTH} characters`;
     }
 
     if (!formData.category) {

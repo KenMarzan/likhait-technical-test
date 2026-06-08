@@ -50,6 +50,8 @@ export function ExpenseForm({
         label="Amount"
         type="number"
         step="0.01"
+        min="0.01"
+        max={1_000_000}
         placeholder="0.00"
         value={formData.amount}
         onChange={(e) => handleChange("amount", e.target.value)}
@@ -61,6 +63,7 @@ export function ExpenseForm({
       <TextField
         label="Description"
         type="text"
+        minLength={3}
         placeholder="Enter description"
         value={formData.description}
         onChange={(e) => handleChange("description", e.target.value)}
