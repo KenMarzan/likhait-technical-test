@@ -6,6 +6,10 @@ class Api::ExpensesController < ApplicationController
       year = params[:year].to_i
       month = params[:month].to_i
 
+      unless year.between?(1900, 2100) && month.between?(1, 12)
+        return render json: { error: "Invalid year or month" }, status: :bad_request
+      end
+
       start_date = Date.new(year, month, 1)
       end_date = start_date.end_of_month
 
